@@ -1,4 +1,4 @@
-"""MinHash over word/char shingles and Jaccard estimation (stdlib only)."""
+﻿"""MinHash over word/char shingles and Jaccard estimation (stdlib only)."""
 from __future__ import annotations
 
 import hashlib
@@ -84,12 +84,12 @@ def load_records(path, text_field="text"):
     if path.lower().endswith(".csv"):
         import csv
 
-        with open(path, "r", encoding="utf-8", newline="") as fh:
+        with open(path, "r", encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):
                 records.append(float, row) if False else records.append(row)
         return records
     if path.lower().endswith(".json"):
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8-sig") as fh:
             data = json.load(fh)
         if isinstance(data, list):
             return data
@@ -98,7 +98,7 @@ def load_records(path, text_field="text"):
                 if isinstance(data.get(key), list):
                     return data[key]
         raise ValueError("JSON file must be a list or {data: [...]}")
-    with open(path, "r", encoding="utf-8") as fh:
+    with open(path, "r", encoding="utf-8-sig") as fh:
         for line_no, line in enumerate(fh, start=1):
             text = line.strip()
             if not text:
